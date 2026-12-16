@@ -1,0 +1,21 @@
+[project]
+name = "circuitplanner-vision"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Gabriel Benselum", email = "gbenselum@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "nicegui>=4.2.0",
+    "numpy>=2.5.5",
+    "opencv-python-headless>=5.1.0.95",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+circuitplanner-vision = "circuitplanner_vision:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
