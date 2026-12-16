@@ -2,6 +2,8 @@
 
 Colección modular de circuitos pasivos y activos para bajo armados sobre **placas experimentales de 2×8 cm (6×28 islas + 4 pads de borde)** con borneras a tornillo y puentes de colores, diseñados para experimentar, intercambiar módulos y comparar sonidos sin resoldar micrófonos ni potenciómetros.
 
+> **Documentación de estilo y reglas:** Ver [ESTILO_Y_REGLAS.md](./ESTILO_Y_REGLAS.md) (reglas de placa, borneras, cinta Dupont Rainbow, validación ERC y estilo de generación de vectores SVG).
+
 ---
 
 ## 1. Estándar del Proyecto
