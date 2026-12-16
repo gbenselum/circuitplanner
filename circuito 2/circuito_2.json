@@ -1,0 +1,211 @@
+{
+  "name": "Circuito 2: Bajo Pasivo + Booster TLC071 (+10 a +20 dB) — Layout Estándar con Rieles",
+  "board": {
+    "cols": 28,
+    "rows": 6,
+    "edge_pads_per_side": 4
+  },
+  "ic": {
+    "id": "U1",
+    "model": "TLC071 / TL071 (Zócalo DIP-8)",
+    "gain_params": {
+      "rg_ohm": 4700,
+      "rf_min_ohm": 10000,
+      "trimpot_ohm": 50000
+    }
+  },
+  "terminals": [
+    {
+      "id": "MIC",
+      "type": "pickup_4wire",
+      "row": "A",
+      "pins": [
+        { "pin": "V", "col": 2, "desc": "N-Start (+)", "net": "MIC_HOT" },
+        { "pin": "R", "col": 3, "desc": "N-Finish (-)", "net": "COIL_SERIE" },
+        { "pin": "B", "col": 4, "desc": "S-Finish (+)", "net": "COIL_SERIE" },
+        { "pin": "N", "col": 5, "desc": "S-Start (-)", "net": "GND" },
+        { "pin": "M", "col": 6, "desc": "Malla (Bare)", "net": "GND" }
+      ]
+    },
+    {
+      "id": "DPDT",
+      "type": "dpdt_6pin",
+      "row": "A",
+      "pins": [
+        { "pin": "A1", "col": 8,  "desc": "Bypass A",  "net": "BYPASS_LINK" },
+        { "pin": "C1", "col": 9,  "desc": "Común IN",  "net": "MIC_HOT" },
+        { "pin": "A2", "col": 10, "desc": "Boost IN",  "net": "AMP_IN" },
+        { "pin": "B1", "col": 11, "desc": "Bypass B",  "net": "BYPASS_LINK" },
+        { "pin": "C2", "col": 12, "desc": "Común OUT", "net": "TO_VOL" },
+        { "pin": "B2", "col": 13, "desc": "Boost OUT", "net": "AMP_OUT" }
+      ]
+    },
+    {
+      "id": "VOL",
+      "type": "pot_3pin",
+      "value": "500k Log",
+      "row": "A",
+      "pins": [
+        { "pin": "V3", "col": 20, "desc": "Entrada (CW)", "net": "TO_VOL" },
+        { "pin": "V2", "col": 21, "desc": "Cursor (OUT)", "net": "JACK_OUT" },
+        { "pin": "V1", "col": 22, "desc": "Masa (CCW)",   "net": "GND" }
+      ]
+    },
+    {
+      "id": "TONO",
+      "type": "pot_3pin",
+      "value": "500k Log",
+      "row": "A",
+      "pins": [
+        { "pin": "T3", "col": 24, "desc": "Sin uso (Estándar)", "net": "NC" },
+        { "pin": "T2", "col": 25, "desc": "Cursor",             "net": "TO_VOL" },
+        { "pin": "T1", "col": 26, "desc": "Al Capacitor 47nF",  "net": "TONE_CAP" }
+      ]
+    },
+    {
+      "id": "BAT",
+      "type": "battery_2pin",
+      "row": "D",
+      "pins": [
+        { "pin": "-9V", "col": 1, "desc": "Batería Negativo (a RING)", "net": "BAT_NEG" },
+        { "pin": "+9V", "col": 1, "row": "E", "desc": "Batería +9V (Riel E)", "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "JACK",
+      "type": "jack_trs_bridge_4pin",
+      "row": "B",
+      "pins": [
+        { "pin": "TIP",  "col": 28, "row": "B", "desc": "Salida Amplificador",     "net": "JACK_OUT" },
+        { "pin": "RING", "col": 28, "row": "C", "desc": "Corte Batería (BAT -9V)", "net": "BAT_NEG" },
+        { "pin": "GND",  "col": 28, "row": "D", "desc": "Masa Jack (Sleeve)",      "net": "GND" },
+        { "pin": "PTE",  "col": 28, "row": "E", "desc": "Masa Puente/Carcasas",    "net": "GND" }
+      ]
+    }
+  ],
+  "board_components": [
+    {
+      "id": "U1",
+      "type": "opamp_dip8",
+      "value": "TLC071 / TL071 (DIP-8)",
+      "pins": [
+        { "pin": "1_NC",   "col": 15, "row": "D", "net": "NC" },
+        { "pin": "2_IN-",  "col": 16, "row": "D", "net": "OP_IN_NEG" },
+        { "pin": "3_IN+",  "col": 17, "row": "D", "net": "OP_IN_POS" },
+        { "pin": "4_GND",  "col": 18, "row": "D", "net": "GND" },
+        { "pin": "5_NC",   "col": 18, "row": "A", "net": "NC" },
+        { "pin": "6_OUT",  "col": 17, "row": "A", "net": "OP_OUT" },
+        { "pin": "7_VCC",  "col": 16, "row": "A", "net": "VCC_9V" },
+        { "pin": "8_SHDN", "col": 15, "row": "A", "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "R1_VREF",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 3, "row": "C", "net": "VREF_4V5" },
+        { "pin": "2", "col": 3, "row": "E", "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "R2_VREF",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 4, "row": "C", "net": "VREF_4V5" },
+        { "pin": "2", "col": 4, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "C_VREF",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 5, "row": "C", "net": "VREF_4V5" },
+        { "pin": "-", "col": 5, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "C_IN",
+      "type": "capacitor",
+      "value": "100nF",
+      "pins": [
+        { "pin": "1", "col": 10, "row": "C", "net": "AMP_IN" },
+        { "pin": "2", "col": 11, "row": "C", "net": "OP_IN_POS" }
+      ]
+    },
+    {
+      "id": "R_BIAS",
+      "type": "resistor",
+      "value": "1M",
+      "pins": [
+        { "pin": "1", "col": 11, "row": "B", "net": "OP_IN_POS" },
+        { "pin": "2", "col": 5,  "row": "B", "net": "VREF_4V5" }
+      ]
+    },
+    {
+      "id": "R_G",
+      "type": "resistor",
+      "value": "4.7k",
+      "pins": [
+        { "pin": "1", "col": 14, "row": "C", "net": "OP_IN_NEG" },
+        { "pin": "2", "col": 14, "row": "D", "net": "RG_CAP" }
+      ]
+    },
+    {
+      "id": "C_G",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 13, "row": "D", "net": "RG_CAP" },
+        { "pin": "-", "col": 13, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "R_F",
+      "type": "resistor",
+      "value": "10k",
+      "pins": [
+        { "pin": "1", "col": 17, "row": "B", "net": "OP_OUT" },
+        { "pin": "2", "col": 18, "row": "B", "net": "RF_TRIM" }
+      ]
+    },
+    {
+      "id": "TRIM_50K",
+      "type": "trimpot",
+      "value": "50k Lin",
+      "pins": [
+        { "pin": "1",   "col": 19, "row": "B", "net": "RF_TRIM" },
+        { "pin": "2_W", "col": 19, "row": "C", "net": "OP_IN_NEG" }
+      ]
+    },
+    {
+      "id": "C_OUT",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 20, "row": "C", "net": "OP_OUT" },
+        { "pin": "-", "col": 21, "row": "C", "net": "AMP_OUT" }
+      ]
+    },
+    {
+      "id": "R_PD",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 22, "row": "C", "net": "AMP_OUT" },
+        { "pin": "2", "col": 22, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "C_TONO",
+      "type": "capacitor",
+      "value": "47nF",
+      "pins": [
+        { "pin": "1", "col": 26, "row": "C", "net": "TONE_CAP" },
+        { "pin": "2", "col": 26, "row": "F", "net": "GND" }
+      ]
+    }
+  ]
+}

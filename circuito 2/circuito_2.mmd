@@ -1,0 +1,8 @@
+flowchart LR
+    %% Circuito 2: Bajo Pasivo + Booster TLC071 (+10 a +20 dB)
+    MIC["Micrófono Musiclily (Serie)"] -->|MIC_HOT| DPDT_IN["DPDT C1 (IN)"]
+    DPDT_IN -->|"Abajo: PASIVO (Bypass)"| DPDT_OUT["DPDT C2 (OUT)"]
+    DPDT_IN -->|"Arriba: ACTIVO (Boost)"| CIN["C_IN 100nF"] --> U1["TLC071 (+10 a +20 dB / Trimpot 50k)"] --> COUT["C_OUT 10uF"] --> DPDT_OUT
+    BAT["Batería 9V"] --> VREF["Divisor Vref 4.5V (100k/100k + 10uF)"] --> U1
+    DPDT_OUT --> VOL["Pote Volumen 500k (3P)"] --> JACK["Jack Salida (TIP)"]
+    DPDT_OUT --> TONO["Pote Tono 500k (3P, T3=NC)"] --> CTONO["Cap 47nF"] --> GND(("GND"))

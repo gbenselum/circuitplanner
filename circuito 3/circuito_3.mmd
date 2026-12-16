@@ -1,0 +1,4 @@
+flowchart LR
+    MIC["MIC (Bobinas Serie)"] --> CIN["C_IN 100nF"] --> U1["TLC071 (Trimpot 10k: 0 a +10 dB)"] --> COUT["C_OUT 10uF"] --> SIG["OUT: SIG (al Board Controles)"]
+    VCC["OUT: +9V"] --> VREF["Vref 4.5V"] --> U1
+    GND["OUT: GND"] --> U1

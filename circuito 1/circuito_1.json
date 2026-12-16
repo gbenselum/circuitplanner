@@ -1,0 +1,92 @@
+{
+  "name": "Circuito 1: Bajo Pasivo Plug & Play (Serie / Paralelo)",
+  "board": {
+    "cols": 28,
+    "rows": 6,
+    "edge_pads_per_side": 4
+  },
+  "standard": {
+    "require_all_pot_pins_on_terminal": true,
+    "require_all_dpdt_pins_on_terminal": true
+  },
+  "terminals": [
+    {
+      "id": "MIC",
+      "type": "pickup_4wire",
+      "row": "A",
+      "pins": [
+        { "pin": "V", "col": 2, "desc": "N-Start (+)", "net": "HOT" },
+        { "pin": "R", "col": 3, "desc": "N-Finish (-)", "net": "N_FIN" },
+        { "pin": "B", "col": 4, "desc": "S-Finish (+)", "net": "S_FIN" },
+        { "pin": "N", "col": 5, "desc": "S-Start (-)", "net": "GND" },
+        { "pin": "M", "col": 6, "desc": "Malla (Bare)", "net": "GND" }
+      ]
+    },
+    {
+      "id": "DPDT",
+      "type": "dpdt_6pin",
+      "row": "A",
+      "pins": [
+        { "pin": "A1", "col": 9,  "desc": "Serie A",   "net": "SERIE_LINK" },
+        { "pin": "C1", "col": 10, "desc": "Común A",   "net": "N_FIN" },
+        { "pin": "A2", "col": 11, "desc": "Paralelo A","net": "GND" },
+        { "pin": "B1", "col": 12, "desc": "Serie B",   "net": "SERIE_LINK" },
+        { "pin": "C2", "col": 13, "desc": "Común B",   "net": "S_FIN" },
+        { "pin": "B2", "col": 14, "desc": "Paralelo B","net": "HOT" }
+      ]
+    },
+    {
+      "id": "VOL",
+      "type": "pot_3pin",
+      "value": "500k Log",
+      "row": "A",
+      "pins": [
+        { "pin": "V3", "col": 18, "desc": "Entrada (CW)", "net": "HOT" },
+        { "pin": "V2", "col": 19, "desc": "Cursor (OUT)", "net": "OUT" },
+        { "pin": "V1", "col": 20, "desc": "Masa (CCW)",   "net": "GND" }
+      ]
+    },
+    {
+      "id": "TONO",
+      "type": "pot_3pin",
+      "value": "500k Log",
+      "row": "A",
+      "pins": [
+        { "pin": "T3", "col": 23, "desc": "Sin uso (Estándar)", "net": "NC" },
+        { "pin": "T2", "col": 24, "desc": "Cursor",             "net": "HOT" },
+        { "pin": "T1", "col": 25, "desc": "Al Capacitor",       "net": "TONE_CAP" }
+      ]
+    },
+    {
+      "id": "JACK",
+      "type": "jack_bridge_3pin",
+      "row": "F",
+      "pins": [
+        { "pin": "TIP", "col": 24, "desc": "Salida Amplificador", "net": "OUT" },
+        { "pin": "GND", "col": 25, "desc": "Masa Jack (Sleeve)",  "net": "GND" },
+        { "pin": "PTE", "col": 26, "desc": "Masa Puente/Carcasas","net": "GND" }
+      ]
+    }
+  ],
+  "board_components": [
+    {
+      "id": "C1",
+      "type": "capacitor",
+      "value": "47nF",
+      "pins": [
+        { "pin": "1", "col": 25, "row": "C", "net": "TONE_CAP" },
+        { "pin": "2", "col": 25, "row": "E", "net": "GND" }
+      ]
+    }
+  ],
+  "net_colors": {
+    "HOT": "Verde",
+    "GND": "Negro",
+    "N_FIN": "Rojo",
+    "S_FIN": "Blanco",
+    "SERIE_LINK": "Amarillo",
+    "TONE_CAP": "Naranja",
+    "OUT": "Azul",
+    "NC": "Gris (sin puente)"
+  }
+}

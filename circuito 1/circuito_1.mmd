@@ -1,0 +1,54 @@
+flowchart LR
+    %% Generado y validado automáticamente desde circuito_1.json
+    subgraph MIC["MIC (pickup_4wire)"]
+        MIC_V["V: N-Start (+)"]
+        MIC_R["R: N-Finish (-)"]
+        MIC_B["B: S-Finish (+)"]
+        MIC_N["N: S-Start (-)"]
+        MIC_M["M: Malla (Bare)"]
+    end
+    subgraph DPDT["DPDT (dpdt_6pin)"]
+        DPDT_A1["A1: Serie A"]
+        DPDT_C1["C1: Común A"]
+        DPDT_A2["A2: Paralelo A"]
+        DPDT_B1["B1: Serie B"]
+        DPDT_C2["C2: Común B"]
+        DPDT_B2["B2: Paralelo B"]
+    end
+    subgraph VOL["VOL (pot_3pin)"]
+        VOL_V3["V3: Entrada (CW)"]
+        VOL_V2["V2: Cursor (OUT)"]
+        VOL_V1["V1: Masa (CCW)"]
+    end
+    subgraph TONO["TONO (pot_3pin)"]
+        TONO_T3["T3: Sin uso (Estándar)"]
+        TONO_T2["T2: Cursor"]
+        TONO_T1["T1: Al Capacitor"]
+    end
+    subgraph JACK["JACK (jack_bridge_3pin)"]
+        JACK_TIP["TIP: Salida Amplificador"]
+        JACK_GND["GND: Masa Jack (Sleeve)"]
+        JACK_PTE["PTE: Masa Puente/Carcasas"]
+    end
+    subgraph C1["C1 (47nF)"]
+        C1_1["Pata 1"]
+        C1_2["Pata 2"]
+    end
+    BUS_HOT(("HOT (Verde)"))
+    MIC_V --- BUS_HOT
+    DPDT_B2 --- BUS_HOT
+    VOL_V3 --- BUS_HOT
+    TONO_T2 --- BUS_HOT
+    MIC_R ---|"N_FIN (Rojo)"| DPDT_C1
+    MIC_B ---|"S_FIN (Blanco)"| DPDT_C2
+    BUS_GND(("GND (Negro)"))
+    MIC_N --- BUS_GND
+    MIC_M --- BUS_GND
+    DPDT_A2 --- BUS_GND
+    VOL_V1 --- BUS_GND
+    JACK_GND --- BUS_GND
+    JACK_PTE --- BUS_GND
+    C1_2 --- BUS_GND
+    DPDT_A1 ---|"SERIE_LINK (Amarillo)"| DPDT_B1
+    VOL_V2 ---|"OUT (Azul)"| JACK_TIP
+    TONO_T1 ---|"TONE_CAP (Naranja)"| C1_1

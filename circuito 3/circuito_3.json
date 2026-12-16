@@ -1,0 +1,157 @@
+{
+  "name": "Circuito 3: Módulo Micro-Preamp EMG (Solo MIC -> Preamp 0 a +10 dB -> OUT 3P)",
+  "board": {
+    "cols": 28,
+    "rows": 6,
+    "edge_pads_per_side": 4
+  },
+  "ic": {
+    "id": "U1",
+    "model": "TLC071 / TL071 (Zócalo DIP-8 — luego SMD SOIC-8 dentro de la pastilla)",
+    "gain_params": {
+      "rg_ohm": 4700,
+      "rf_min_ohm": 0,
+      "trimpot_ohm": 10000
+    }
+  },
+  "terminals": [
+    {
+      "id": "MIC",
+      "type": "pickup_4wire",
+      "row": "A",
+      "pins": [
+        { "pin": "V", "col": 2, "desc": "N-Start (+)",  "net": "AMP_IN" },
+        { "pin": "R", "col": 3, "desc": "N-Finish (-)", "net": "COIL_SERIE" },
+        { "pin": "B", "col": 4, "desc": "S-Finish (+)", "net": "COIL_SERIE" },
+        { "pin": "N", "col": 5, "desc": "S-Start (-)",  "net": "GND" },
+        { "pin": "M", "col": 6, "desc": "Malla (Bare)", "net": "GND" }
+      ]
+    },
+    {
+      "id": "BAT",
+      "type": "battery_2pin",
+      "row": "D",
+      "pins": [
+        { "pin": "-9V", "col": 1, "row": "D", "desc": "Batería Negativo (a RING)", "net": "BAT_NEG" },
+        { "pin": "+9V", "col": 1, "row": "E", "desc": "Batería +9V (Riel E)",      "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "OUT",
+      "type": "emg_out_3pin",
+      "row": "B",
+      "pins": [
+        { "pin": "SIG",  "col": 28, "row": "B", "desc": "Salida Señal al Board Controles", "net": "AMP_OUT" },
+        { "pin": "RING", "col": 28, "row": "C", "desc": "Corte Batería (al Jack TRS)",     "net": "BAT_NEG" },
+        { "pin": "GND",  "col": 28, "row": "F", "desc": "Masa GND (al Board Controles)",   "net": "GND" }
+      ]
+    }
+  ],
+  "board_components": [
+    {
+      "id": "U1",
+      "type": "opamp_dip8",
+      "value": "TLC071 / TL071",
+      "pins": [
+        { "pin": "1_NC",   "col": 13, "row": "D", "net": "NC" },
+        { "pin": "2_IN-",  "col": 14, "row": "D", "net": "OP_IN_NEG" },
+        { "pin": "3_IN+",  "col": 15, "row": "D", "net": "OP_IN_POS" },
+        { "pin": "4_GND",  "col": 16, "row": "D", "net": "GND" },
+        { "pin": "5_NC",   "col": 16, "row": "A", "net": "NC" },
+        { "pin": "6_OUT",  "col": 15, "row": "A", "net": "OP_OUT" },
+        { "pin": "7_VCC",  "col": 14, "row": "A", "net": "VCC_9V" },
+        { "pin": "8_SHDN", "col": 13, "row": "A", "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "R1_VREF",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 8, "row": "C", "net": "VREF_4V5" },
+        { "pin": "2", "col": 8, "row": "E", "net": "VCC_9V" }
+      ]
+    },
+    {
+      "id": "R2_VREF",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 9, "row": "C", "net": "VREF_4V5" },
+        { "pin": "2", "col": 9, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "C_VREF",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 10, "row": "C", "net": "VREF_4V5" },
+        { "pin": "-", "col": 10, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "C_IN",
+      "type": "capacitor",
+      "value": "100nF",
+      "pins": [
+        { "pin": "1", "col": 9,  "row": "B", "net": "AMP_IN" },
+        { "pin": "2", "col": 11, "row": "B", "net": "OP_IN_POS" }
+      ]
+    },
+    {
+      "id": "R_BIAS",
+      "type": "resistor",
+      "value": "1M",
+      "pins": [
+        { "pin": "1", "col": 11, "row": "C", "net": "OP_IN_POS" },
+        { "pin": "2", "col": 10, "row": "B", "net": "VREF_4V5" }
+      ]
+    },
+    {
+      "id": "R_G",
+      "type": "resistor",
+      "value": "4.7k",
+      "pins": [
+        { "pin": "1", "col": 12, "row": "C", "net": "OP_IN_NEG" },
+        { "pin": "2", "col": 12, "row": "D", "net": "RG_CAP" }
+      ]
+    },
+    {
+      "id": "C_G",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 11, "row": "D", "net": "RG_CAP" },
+        { "pin": "-", "col": 11, "row": "F", "net": "GND" }
+      ]
+    },
+    {
+      "id": "TRIM_10K",
+      "type": "trimpot",
+      "value": "10k Lin",
+      "pins": [
+        { "pin": "1",   "col": 18, "row": "B", "net": "OP_OUT" },
+        { "pin": "2_W", "col": 18, "row": "C", "net": "OP_IN_NEG" }
+      ]
+    },
+    {
+      "id": "C_OUT",
+      "type": "capacitor",
+      "value": "10uF",
+      "pins": [
+        { "pin": "+", "col": 20, "row": "B", "net": "OP_OUT" },
+        { "pin": "-", "col": 22, "row": "B", "net": "AMP_OUT" }
+      ]
+    },
+    {
+      "id": "R_PD",
+      "type": "resistor",
+      "value": "100k",
+      "pins": [
+        { "pin": "1", "col": 23, "row": "B", "net": "AMP_OUT" },
+        { "pin": "2", "col": 23, "row": "F", "net": "GND" }
+      ]
+    }
+  ]
+}
